@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码展示</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .qr-section {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .qr-container {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+        
+        .qr-code {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .instructions {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h2 i {
+            color: #3498db;
+        }
+        
+        .steps {
+            list-style-type: none;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .step:hover {
+            background: #e9ecef;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .step-content h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+        
+        .tips {
+            background: #e8f4fd;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .tips h3 {
+            color: #1a73e8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .qr-section, .instructions {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>扫描二维码</h1>
+                <p class="description">请使用手机扫描下方二维码，获取更多信息或访问指定内容</p >
+            </header>
+            
+            <div class="content">
+                <div class="qr-section">
+                    <div class="qr-container pulse">
+                        <!-- 替换下面的src为您自己的二维码图片URL -->
+                        < img src=二维码.png size=250x250&data=https://bobonikissfujiao.com" alt="二维码" class="qr-code">
+                    </div>
+                    <p>将手机摄像头对准二维码进行扫描</p >
+                </div>
+                
+                <div class="instructions">
+                    <h2><i class="fas fa-mobile-alt"></i> 扫描步骤</h2>
+                    <ul class="steps">
+                        <li class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>打开扫描应用</h3>
+                                <p>在手机上打开相机、微信或其他二维码扫描应用</p >
+                            </div>
+                        </li>
+                        <li class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>对准二维码</h3>
+                                <p>将手机摄像头对准屏幕上的二维码，保持稳定</p >
+                            </div>
+                        </li>
+                        <li class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>等待识别</h3>
+                                <p>等待应用识别二维码并自动跳转至相关内容</p >
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="tips">
+                        <h3><i class="fas fa-lightbulb"></i> 使用提示</h3>
+                        <p>如果无法直接扫描，可以尝试截图保存二维码图片，然后使用相册扫描功能打开。</p >
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 二维码展示页面 | 技术支持</p >
+        </footer>
+    </div>
+
+    <script>
+        // 添加二维码点击放大效果
+        document.querySelector('.qr-code').addEventListener('click', function() {
+            this.classList.toggle('pulse');
+        });
+        
+        // 添加步骤悬停效果
+        document.querySelectorAll('.step').forEach(step => {
+            step.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            step.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
